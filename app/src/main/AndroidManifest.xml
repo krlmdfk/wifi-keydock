@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
@@ -8,6 +9,9 @@
     <application android:allowBackup="false" android:label="KeyDock 2"
         android:icon="@drawable/keywifi" android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
+        <activity android:name="pl.wifiklucz.offline.UpdateActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"/>
+        <receiver android:name="pl.wifiklucz.offline.UpdateActivity$Result" android:exported="false"/>
         <activity android:name="pl.wifiklucz.offline.MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
