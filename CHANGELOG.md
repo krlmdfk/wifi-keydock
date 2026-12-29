@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 · 2026-12-29
+
+Download future updates inside KeyDock with progress, verify the release asset and hand the update to Android for confirmation. Install 2.1.0 manually over 2.0.x to enable the new flow. [Release notes](releases/v2.1.0.md)
+
 ## 2.0.3 · 2026-12-29
 
 Open WiFi KeyDock and other GitHub projects from the networks screen and Settings. The SBC5 test channel has a separate label. [Release notes](releases/v2.0.3.md)
