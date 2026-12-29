@@ -1,22 +1,31 @@
-# WiFi KeyDock 2.0.2
+# WiFi KeyDock 2.0.3
 
 A local Android password vault for up to 200 Wi-Fi networks. Use the app PIN or strong biometrics, scan or display Wi-Fi QR codes, and generate random passwords. Polish and English follow the phone language, and colors follow the system theme.
 
-[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.0.2)
+[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.0.3)
 
 [Polska instrukcja](docs/instrukcja.md) · [Changes](CHANGELOG.md) · [Releasing](docs/releasing.md)
 
-**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). Wersje 2.0.0 i 2.0.1 zaktualizujesz bez usuwania aplikacji.
+**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). Wersje 2.0.0–2.0.2 zaktualizujesz bez usuwania aplikacji.
 
 ## Installation on Android 8 or later
 
 Open the signed APK on your phone. If the installer does not open, extract the installation ZIP and open the APK from your file manager. The project ZIP contains source code. To check for updates, unlock KeyDock and select **Check for updates**. You can postpone a prompt for 24 hours or skip a release.
 
+## GitHub projects
+
+On the networks screen or in Settings, scroll below **Updates**. Open [WiFi KeyDock](https://github.com/krlmdfk/wifi-keydock) directly or select **Our other projects**.
+
+- [SBC5 Control Center](https://github.com/krlmdfk/sbc5-control-center) — monitor and control Raspberry Pi 5 cooling in Home Assistant OS.
+- [SBC5 Home Assistant integration](https://github.com/krlmdfk/sbc5-control-center-integration) — add sensors to dashboards and automations.
+- [SBC5 RC](https://github.com/krlmdfk/sbc5-control-center-rc) — experimental test releases.
+- [All repositories](https://github.com/krlmdfk?tab=repositories)
+
 ## Password feedback
 
 Backup and Wi-Fi passwords have a local strength estimate as you type. The meter uses length, character variety, repetition, sequences and a short list of common words. A weak rating alone does not block saving. Backup requirements and confirmation are checked separately.
 
-Install 2.0.2 over 2.0.0 or 2.0.1 without uninstalling.
+Install 2.0.3 over 2.0.0–2.0.2 without uninstalling.
 
 ## Moving from 1.2
 
@@ -39,4 +48,4 @@ Camera frames are processed locally using [ZXing Core 3.5.3](https://github.com/
 
 ## Build
 
-Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.0.2 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.
+Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.0.3 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3 · 2026-12-29
+
+Open WiFi KeyDock and other GitHub projects from the networks screen and Settings. The SBC5 test channel has a separate label. [Release notes](releases/v2.0.3.md)
+
 ## 2.0.2 · 2026-12-29
 
 First public KeyDock 2 release. Includes the multi-network vault, guest mode, encrypted backups and all changes from the 2.0.0 and 2.0.1 test builds. **Keep 1.2.0 installed until you have transferred your network manually.** [Polska instrukcja migracji](docs/instrukcja.md#przenoszenie-z-120)
