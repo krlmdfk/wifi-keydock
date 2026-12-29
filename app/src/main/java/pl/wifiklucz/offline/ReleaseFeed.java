@@ -15,10 +15,21 @@ final class ReleaseFeed {
     static final long INTERVAL=15*60*1000L, DAY=24*60*60*1000L;
     static final int LIMIT=256*1024;
     private static final Pattern TAG=Pattern.compile("v?(0|[1-9][0-9]{0,7})\\.(0|[1-9][0-9]{0,7})\\.(0|[1-9][0-9]{0,7})");
-    final String tag, version, notes, download;
-    private ReleaseFeed(String tag,String notes,String download) {
+    final String tag, version, notes, download, digest;
+    final long size;
+    boolean installable(){return download!=null && ApkDownload.valid(size,digest);}
+    private ReleaseFeed(String tag,String notes,String download,long size,String digest) {
         this.tag=tag;this.version=tag.startsWith("v")?tag.substring(1):tag;
-        this.notes=notes;this.download=download;
+        this.notes=notes;this.download=download;this.size=size;this.digest=digest;
+    }
+    static ReleaseFeed forInstall(String tag,long size,String digest) {
+        if(tag==null||!TAG.matcher(tag).matches()||!ApkDownload.valid(size,digest))
+            throw new IllegalArgumentException();
+        String version=tag.startsWith("v")?tag.substring(1):tag;
+        return new ReleaseFeed(tag,"",assetUrl(tag,version),size,digest);
+    }
+    private static String assetUrl(String tag,String version){
+        return WEB+"/download/"+tag+"/WiFi-KeyDock-"+version+".apk";
     }
     static int compare(String a,String b){
         Matcher left=TAG.matcher(a),right=TAG.matcher(b);
@@ -48,15 +59,19 @@ final class ReleaseFeed {
         String v=tag.startsWith("v")?tag.substring(1):tag;
         String apk="WiFi-KeyDock-"+v+".apk";
         // Never follow a link supplied by the release description or arbitrary asset metadata.
-        String expected=WEB+"/download/"+tag+"/"+apk;
+        String expected=assetUrl(tag,v);
         JSONArray assets=root.optJSONArray("assets");
-        String download=null;
+        String download=null, digest=null;long size=0;
         if(assets!=null)for(int i=0;i<assets.length();i++){
             JSONObject asset=assets.optJSONObject(i);
             if(asset!=null&&apk.equals(asset.optString("name"))&&expected.equals(asset.optString("browser_download_url"))
-                &&"uploaded".equals(asset.optString("state"))&&asset.optLong("size",0)>0)download=expected;
+                &&"uploaded".equals(asset.optString("state"))&&asset.optLong("size",0)>0){
+                download=expected;size=asset.optLong("size",0);
+                digest=asset.optString("digest","");
+                break;
+            }
         }
-        return new ReleaseFeed(tag,plainText(root.isNull("body")?"":root.optString("body","")),download);
+        return new ReleaseFeed(tag,plainText(root.isNull("body")?"":root.optString("body","")),download,size,digest);
     }
     static String read(InputStream in)throws IOException{
         ByteArrayOutputStream data=new ByteArrayOutputStream();

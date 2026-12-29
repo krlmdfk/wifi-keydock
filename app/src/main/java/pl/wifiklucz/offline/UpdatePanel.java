@@ -117,12 +117,19 @@ final class UpdatePanel {
             prefs.getString("later",""),prefs.getLong("until",0),now))return;
         if(screen.dialog!=null||screen.bioScan!=null||(!manual&&screen.getCurrentFocus() instanceof EditText))return;
         boolean newer=comparison>0;
-        String link=release.download!=null&&newer?release.download:ReleaseFeed.WEB+"/tag/"+release.tag;
+        boolean update=newer&&release.installable();
+        String extra=newer?(update?screen.t("Pobranie w aplikacji. Instalację potwierdzisz w Androidzie.",
+            "Download in the app and confirm installation in Android."):screen.t("Brak kompletnego pakietu. Sprawdź ponownie później.",
+            "Update package unavailable. Check again later.")):"";
         AlertDialog.Builder b=new AlertDialog.Builder(screen)
             .setTitle((newer?screen.t("Dostępna aktualizacja ","Update available "):"WiFi KeyDock ")+release.version)
             .setMessage((newer?screen.t("Zainstalowana wersja ","Installed version ")+installed+"\n\n":"")+screen.t("Co nowego\n\n","What’s new\n\n")+release.notes+
-                "\n\nGitHub   ·   "+ReleaseFeed.REPO)
-            .setPositiveButton(newer&&release.download!=null?screen.t("Pobierz APK","Download APK"):"GitHub",(d,w)->openLink(link));
+                "\n\nGitHub   ·   "+ReleaseFeed.REPO+(newer?"\n"+extra:""))
+            .setPositiveButton(update?screen.t("Pobierz i zainstaluj","Download and install"):"GitHub",(d,w)->{
+                if(!unlocked())return;
+                if(update)screen.startActivity(UpdateActivity.intent(screen,release));
+                else openLink(ReleaseFeed.WEB+"/tag/"+release.tag);
+            });
         if(newer){
             b.setNegativeButton(screen.t("Później","Later"),(d,w)->remind(release.version))
              .setOnCancelListener(d->remind(release.version))
