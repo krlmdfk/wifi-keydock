@@ -1,59 +1,44 @@
-# WiFi KeyDock 1.2.0
+# WiFi KeyDock 2.0.2 • Android 8 lub nowszy
 
-Natywna aplikacja dla Androida 8.0 i nowszych. Działa bez konta. Hasła i kody QR powstają lokalnie. Internet jest wykorzystywany do sprawdzania wydań w GitHub Releases. Aplikacja używa biblioteki ZXing Core 3.5.3 do tworzenia kodów QR.
+## Instalacja i aktualizacja
 
-## Aktualizacja i odblokowanie odciskiem palca
+- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.0.2.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
+- **Wersja 1.2.0** — zachowaj starą aplikację i wykonaj kroki opisane poniżej.
+- **Wersja 2.0.0 lub 2.0.1** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
 
-Zainstaluj WiFi KeyDock 1.2.0 jako aktualizację aplikacji Klucz Wi-Fi 1.0.0, 1.1.0 lub 1.1.1. Jeśli korzystasz z ZIP, najpierw go rozpakuj. Nie usuwaj aplikacji ani jej danych. Jeśli telefon nie proponuje aktualizacji, sprawdź nazwę pliku oraz komunikat instalatora przed dalszymi zmianami.
+Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.0.2-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
 
-Jeśli biometria jest już włączona, zacznij od kroku 3.
+Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje**. Automatyczne sprawdzanie odbywa się po odblokowaniu, najwyżej raz na 15 minut. W oknie z opisem zmian wybierz **Pobierz APK**, **Później** (24 godziny) lub **Pomiń wersję**. Pobranie pliku nie instaluje go automatycznie. Przełącznik **Sprawdzaj po odblokowaniu** pozwala wyłączyć automatyczne sprawdzanie.
 
-1. Zapisz odcisk palca w ustawieniach telefonu. Otwórz aplikację swoim PIN-em i wybierz „Włącz biometrię”.
-2. Zapoznaj się z informacją o dostępie, wybierz „Włącz” i potwierdź tożsamość w oknie Androida.
-3. Zamknij aplikację i otwórz ją ponownie. Okno biometrii Androida pojawi się automatycznie. Przyłóż palec lub wybierz „Użyj PIN-u”, wpisz PIN aplikacji i naciśnij „Odblokuj PIN-em”. Jeśli zamkniesz okno, możesz ponowić próbę przyciskiem „Odblokuj odciskiem palca”.
-4. Przycisk „Wyłącz biometrię” usuwa dostęp biometryczny i blokuje aplikację. Zmiana PIN-u także wyłącza biometrię. Jeśli dodasz odcisk w systemie lub zmienisz zabezpieczenia telefonu, może być konieczne ponowne włączenie biometrii po zalogowaniu PIN-em.
+## Przenoszenie z 1.2.0
 
-Okno biometrii pojawia się raz po uruchomieniu i po powrocie z tła. Po ręcznej blokadzie lub upływie czasu wybierasz odcisk albo PIN samodzielnie.
+1. Zachowaj starą aplikację. Wersja 2 ma odrębny identyfikator i podpis. Po instalacji pojawi się ikona **KeyDock 2**.
+2. Ustaw PIN liczący od 6 do 12 cyfr. Użyj innego kodu niż do odblokowania telefonu.
+3. W starej aplikacji odczytaj nazwę sieci i hasło. W nowej wybierz **Dodaj sieć**, wpisz te dane i właściwy tryb zabezpieczeń. Wybierz **Zapisz sieć**. Możesz również zeskanować kod Wi-Fi z innego zaufanego urządzenia.
+4. Zablokuj aplikację, odblokuj i sprawdź nazwę, hasło oraz QR. Przed usunięciem starej wersji sprawdź połączenie z routerem i zabezpiecz kopię danych. Obie wersje mogą zostać zainstalowane jednocześnie.
 
-Biometria wymaga Androida 9 lub nowszego, obsługi odpowiedniego klucza przez urządzenie oraz skonfigurowanej silnej biometrii. Android 8 korzysta z PIN-u. System może dopuścić każdy odcisk zarejestrowany w profilu Androida i inne silne metody biometryczne. Jeśli inne osoby mają zapisane odciski na Twoim telefonie, rozważ pozostanie przy PIN-ie.
+## Organizacja
 
-Aplikacja korzysta z systemowego BiometricPrompt i nie otrzymuje obrazu palca. Klucz Android Keystore wymaga uwierzytelnienia przy każdej operacji. Po potwierdzeniu chroni osobną zaszyfrowaną kopię klucza wyprowadzonego z PIN-u. Nie jest zapisywany PIN ani dodatkowa kopia hasła Wi-Fi. Użycie biometrii otwiera aktualny rekord. Kod QR jest odtwarzany z jego zawartości.
+Każdy z maksymalnie 200 profili może mieć własną etykietę, grupę, notatkę, tryb zabezpieczeń, ustawienia generatora i przypomnienie. Gwiazdka oznacza ulubione. Nazwa sieci musi odpowiadać nazwie w routerze, również pod względem wielkości liter. Używaj różnych etykiet dla takich samych nazw w różnych lokalizacjach.
 
-## Pierwsze uruchomienie
+**Przykład dwóch pasm**. Dodaj Dom_24 z hasłem. Podczas tworzenia Dom_5 wybierz **Połącz z hasłem innej sieci** i wskaż Dom_24. Zapisz. Podczas kolejnej zmiany hasła wybierzesz jedną sieć lub wszystkie powiązane. Wariant **Tylko tę** oddziela profil. Usunięcie jednego profilu pozostawia drugi. Sieć gościnna i urządzenia IoT powinny mieć własne hasła. Aplikacja nie zmienia konfiguracji MikroTika.
 
-1. Zainstaluj plik APK. Na pierwsze próby użyj testowej nazwy sieci. Utwórz swój PIN z 6–12 cyfr. Użyj innego PIN-u niż do telefonu.
-2. Pierwsze hasło powstaje po zatwierdzeniu PIN-u. Przyciski „Pokaż” i „Kopiuj” dotyczą hasła zapisanego w telefonie. Schowek systemowy może przechowywać skopiowaną treść także po zablokowaniu aplikacji.
-3. Wpisz nazwę Wi-Fi z uwzględnieniem wielkości liter. Zaznacz „Tylko WPA3” wyłącznie dla sieci działającej bez WPA2. Wybierz „Zapisz sieć i pokaż QR”. Aplikacja odtwarza kod z zapisanej nazwy, trybu i hasła. Każdy, komu pokażesz kod, może odczytać całe hasło. Obsługa kodów SAE zależy od telefonu.
-4. Ustaw to samo hasło w routerze. Aplikacja nie wysyła ustawień do routera ani innych urządzeń. Przed zmianą hasła w sieci zadbaj o możliwość zalogowania się do routera po kablu.
-5. Przy kolejnym uruchomieniu użyj biometrii lub PIN-u i wybierz „Pokaż kod QR”. Zmiana PIN-u wymaga podania obecnego oraz dwukrotnego wpisania nowego. Jeśli anulujesz zmianę, aplikacja ponownie poprosi o PIN.
-6. Parametry losowania wpływają na następne hasło. Zatwierdzenie „Losuj i zapisz” usuwa poprzednie hasło. Zapisz ważne hasło również w zaufanym menedżerze haseł.
+Możesz wpisać istniejące hasło o długości od 8 znaków do 63 bajtów UTF-8. Generator tworzy od 16 do 63 znaków. Ocena hasła jest orientacyjna. Skaner rozpoznaje kody Wi-Fi WPA i SAE. Sprawdź tryb po odczycie, bo kod WPA może oznaczać także tryb mieszany. Dostęp do aparatu jest opcjonalny. Obraz nie jest wysyłany na serwer.
 
-## Aktualizacje
+**QR dla gościa i zablokuj** zamyka sejf i pokazuje jeden kod. Zamknij okno po zeskanowaniu. Osoba, która widzi kod, może poznać całe hasło. Schowek może zachować skopiowane hasło, jeżeli system odmówi dostępu po 30 sekundach. Kod QR powstaje na żądanie.
 
-Na dole ekranu znajdziesz sekcję **Aktualizacje**. Po odblokowaniu aplikacja sprawdza ostatnie publiczne wydanie w GitHub Releases. Między automatycznymi próbami mija co najmniej 15 minut. Kiedy aplikacja jest zamknięta, nie wysyła zapytań. Wybierz **Sprawdź aktualizacje**, aby sprawdzić wydanie od razu, nawet po pominięciu wersji.
+## Siła hasła
 
-W oknie nowej wersji przeczytasz opis zmian. **Później** odracza automatyczny monit o dobę, a **Pomiń wersję** wycisza jedno wydanie. **Pobierz APK** otwiera plik z GitHuba w przeglądarce. Jeżeli w wydaniu brakuje pliku o oczekiwanej nazwie, przycisk **GitHub** otwiera stronę wydania. Instalację potwierdzasz samodzielnie.
+W generatorze, przy edycji sieci i przy tworzeniu kopii zobaczysz pasek z oceną **Słabe**, **Średnie** lub **Mocne**. Aplikacja ocenia hasło na urządzeniu. Uwzględnia długość i różnorodność znaków, wykrywa proste powtórzenia, sekwencje i niektóre popularne słowa. To orientacyjna ocena. Hasło spełniające minimum może nadal być słabe.
 
-Aplikacja wysyła do api.github.com żądanie HTTPS o publiczne wydanie. GitHub otrzymuje zwykłe dane połączenia, takie jak adres IP. Żądanie nie zawiera PIN-u, hasła, nazwy sieci, danych biometrycznych, identyfikatora urządzenia ani zainstalowanej wersji aplikacji. Jeśli wyłączysz **Sprawdzaj po odblokowaniu**, kolejne sprawdzenia będą wyłącznie ręczne.
+Przy tworzeniu kopii zielona ✓ oznacza spełniony warunek. Czerwony znak ✕ wskazuje, co poprawić. Sprawdź również komunikat pod polem powtórzenia hasła. Sama ocena siły nie blokuje zapisu. Kryteria dotyczące wielkiej litery i znaku specjalnego obowiązują tylko dla nowych kopii.
 
-## Ochrona danych
+## Ochrona i kopie
 
-Aplikacja przechowuje jeden zaszyfrowany rekord w katalogu wyłączonym z kopii zapasowych. Plik jest zabezpieczony AES-256-GCM z kluczem wyprowadzanym z PIN-u za pomocą PBKDF2-HMAC-SHA256 (600 000 iteracji, losowa sól). Druga warstwa wykorzystuje AES-GCM i klucz Android Keystore powiązany z instalacją. Po pięciu nieudanych próbach zaczyna się 30-sekundowa przerwa, kolejne wydłużają ją do pięciu minut. Ograniczenie jest lokalne i zależy od zegara urządzenia.
+W ustawieniach wybierz czas blokady, opcjonalną historię do trzech haseł i biometrię (od Androida 9 na zgodnych telefonach). Wszystkie silne metody biometryczne zapisane w tym profilu telefonu mogą dać dostęp. Po zmianie PIN-u ponownie włącz biometrię. Zminimalizowanie aplikacji i zmiana orientacji powodują blokadę. Zapisz wprowadzone zmiany przed opuszczeniem ekranu.
 
-Po dwóch minutach braku aktywności, zminimalizowaniu aplikacji lub zmianie orientacji wymagane jest ponowne odblokowanie. Włączono FLAG_SECURE. Aplikacja nie daje gwarancji ochrony na przejętym urządzeniu. Nie ma resetu PIN-u z zachowaniem rekordu. Utrata obu metod dostępu lub klucza urządzenia, usunięcie danych aplikacji i jej odinstalowanie oznaczają utratę zapisu. Reset wykonuje się przez wyczyszczenie danych aplikacji w ustawieniach Androida.
+**Utwórz kopię .keydock** szyfruje całą listę wraz z historią, jeżeli jest włączona. Wpisz dwa razy długie, unikatowe hasło do kopii. Wymagane jest minimum 8 znaków, w tym przynajmniej jedna wielka litera i jeden znak specjalny, np. !, @ lub #. Spacja i cyfra nie zastępują znaku specjalnego. Aplikacja sprawdza oba pola podczas wpisywania. Gdy wymagania są spełnione i hasła są identyczne, przycisk **Utwórz kopię** staje się aktywny. Wybierz miejsce zapisu. Sprawdź komunikat potwierdzenia. Przechowuj hasło oddzielnie. Brak hasła uniemożliwia odczyt. Po zmianach wykonaj nową kopię. Wyłączenie historii nie usuwa jej ze starych kopii.
 
-## Kompilacja
+**Przywróć kopię** otwiera wybór pliku. Dla wcześniejszych kopii użyj oryginalnego hasła, nawet jeżeli nie spełnia nowych zasad. Odblokuj aplikację ponownie, wpisz hasło kopii i porównaj liczbę sieci. Dopiero zatwierdzenie zamienia całą listę, bez scalania. Zachowujesz lokalny PIN i ustawienia biometrii. Zrób kopię bieżących danych przed zastąpieniem. Na nowym urządzeniu najpierw ustal nowy PIN.
 
-Projekt zawiera moduł app, Android Gradle Plugin 8.7.3, compileSdk 35, targetSdk 34 i minSdk 26. Otwórz folder projektu w Android Studio z JDK 17 i Gradle 8.9. Projekt nie zawiera prywatnego klucza podpisującego. Dołączony Gradle Wrapper pozwala uruchomić kompilację poleceniem `./gradlew :app:assembleDebug` w systemach Linux i macOS lub `gradlew.bat :app:assembleDebug` w Windows. Przy pierwszym uruchomieniu potrzebny jest internet do pobrania Gradle i zależności. Plik APK dołączony do rozmowy skompilowano bezpośrednio za pomocą narzędzi javac, AAPT2, D8, zipalign i apksigner. To wydanie testowe podpisane lokalnym kluczem. Własny podpis będzie inny, więc przed wymianą aplikacji zabezpiecz dane.
-
-## Testy logiki na JVM
-
-Z JDK i plikiem core-3.5.3.jar pobranym z Maven Central uruchom poniższe polecenia w katalogu projektu. W systemie Windows użyj średnika jako separatora ścieżek w ostatnim poleceniu.
-
-```sh
-mkdir -p out
-javac -encoding UTF-8 -cp core-3.5.3.jar -d out app/src/main/java/pl/wifiklucz/offline/Vault.java tests/VaultTest.java
-java -cp out:core-3.5.3.jar pl.wifiklucz.offline.VaultTest
-```
-
-Test używa jednorazowego klucza w pamięci, sprawdza poprawność 3840 wygenerowanych haseł, zapis, zmianę PIN-u, unieważnienie poprzedniego klucza, odczyt zaktualizowanego rekordu i odczyt QR w obu trybach. Test nie zastępuje testu na telefonie.
+Przypomnienia widzisz po otwarciu listy. Nie są wysyłane w tle. Sprawdzanie aktualizacji w GitHub Releases można wyłączyć. Lokalny sejf działa bez internetu.
