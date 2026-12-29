@@ -1,12 +1,12 @@
-# WiFi KeyDock 2.0.2 • Android 8 lub nowszy
+# WiFi KeyDock 2.0.3 • Android 8 lub nowszy
 
 ## Instalacja i aktualizacja
 
-- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.0.2.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
+- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.0.3.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
 - **Wersja 1.2.0** — zachowaj starą aplikację i wykonaj kroki opisane poniżej.
-- **Wersja 2.0.0 lub 2.0.1** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
+- **Wersja 2.0.0–2.0.2** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
 
-Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.0.2-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.2/WiFi-KeyDock-2.0.2-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
+Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.0.3-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
 
 Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje**. Automatyczne sprawdzanie odbywa się po odblokowaniu, najwyżej raz na 15 minut. W oknie z opisem zmian wybierz **Pobierz APK**, **Później** (24 godziny) lub **Pomiń wersję**. Pobranie pliku nie instaluje go automatycznie. Przełącznik **Sprawdzaj po odblokowaniu** pozwala wyłączyć automatyczne sprawdzanie.
 
@@ -16,6 +16,17 @@ Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje**. Automatyczne
 2. Ustaw PIN liczący od 6 do 12 cyfr. Użyj innego kodu niż do odblokowania telefonu.
 3. W starej aplikacji odczytaj nazwę sieci i hasło. W nowej wybierz **Dodaj sieć**, wpisz te dane i właściwy tryb zabezpieczeń. Wybierz **Zapisz sieć**. Możesz również zeskanować kod Wi-Fi z innego zaufanego urządzenia.
 4. Zablokuj aplikację, odblokuj i sprawdź nazwę, hasło oraz QR. Przed usunięciem starej wersji sprawdź połączenie z routerem i zabezpiecz kopię danych. Obie wersje mogą zostać zainstalowane jednocześnie.
+
+## GitHub
+
+Na ekranie sieci lub w **Ustawieniach** przewiń poniżej sekcji **Aktualizacje**. Przycisk [WiFi KeyDock na GitHubie](https://github.com/krlmdfk/wifi-keydock) otwiera kod i dokumentację aplikacji. W menu **Nasze pozostałe projekty** znajdziesz cztery odnośniki.
+
+- [SBC5 Control Center](https://github.com/krlmdfk/sbc5-control-center) — sterowanie chłodzeniem i monitorowanie Raspberry Pi 5.
+- [SBC5 · Integracja Home Assistant](https://github.com/krlmdfk/sbc5-control-center-integration) — czujniki w panelach i automatyzacjach.
+- [SBC5 RC · Wersje testowe](https://github.com/krlmdfk/sbc5-control-center-rc) — eksperymentalne wydania aplikacji i integracji.
+- [Wszystkie repozytoria](https://github.com/krlmdfk?tab=repositories) — aktualna lista na GitHubie.
+
+Link otwiera się w zewnętrznej aplikacji. Po powrocie odblokuj sejf ponownie.
 
 ## Organizacja
 
