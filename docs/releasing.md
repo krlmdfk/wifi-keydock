@@ -16,11 +16,12 @@ With JDK 17 and the Maven Central artifacts com.google.zxing:core:3.5.3 and org.
 mkdir -p out
 CP=core-3.5.3.jar:json-20240303.jar
 SRC=app/src/main/java/pl/wifiklucz/offline
-javac -encoding UTF-8 -cp "$CP" -d out "$SRC/Book.java" "$SRC/Vault.java" "$SRC/ReleaseFeed.java" "$SRC/ApkDownload.java" "$SRC/PasswordStrength.java" tests/*.java
+javac -encoding UTF-8 -cp "$CP" -d out "$SRC/Book.java" "$SRC/Vault.java" "$SRC/ReleaseFeed.java" "$SRC/ApkDownload.java" "$SRC/PasswordStrength.java" "$SRC/Audit.java" tests/*.java
 java -cp "out:$CP" pl.wifiklucz.offline.ReleaseFeedTest
 java -cp "out:$CP" pl.wifiklucz.offline.VaultTest
 java -cp out:"$CP" pl.wifiklucz.offline.BookTest
 java -cp "out:$CP" pl.wifiklucz.offline.PasswordStrengthTest
+java -cp "out:$CP" pl.wifiklucz.offline.AuditTest
 ```
 
 ReleaseFeedTest uses synthetic JSON and covers numeric comparison, stable tags, invalid assets, snooze, skip and response size. VaultTest uses disposable local keys.

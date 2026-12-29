@@ -1,16 +1,17 @@
-# WiFi KeyDock 2.1.0 • Android 8 lub nowszy
+# WiFi KeyDock 2.2.0 • Android 8 lub nowszy
 
 ## Instalacja i aktualizacja
 
-- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.1.0.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
+- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.2.0.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
 - **Wersja 1.2.0** — zachowaj starą aplikację i wykonaj kroki opisane poniżej.
+- **Wersja 2.1.0** — wybierz **Pobierz i zainstaluj** w aplikacji i potwierdź instalację w Androidzie.
 - **Wersja 2.0.0–2.0.3** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
 
-Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.1.0-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
+Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.2.0-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
 
 ## Aktualizacje w aplikacji
 
-Wersje 2.0.x otwierają pobieranie w przeglądarce. Otwórz APK 2.1.0 jeszcze raz ręcznie. Przy następnych wydaniach pobieranie i przekazanie pliku instalatorowi obsłuży KeyDock.
+Wersje 2.0.x otwierają pobieranie w przeglądarce. Otwórz APK 2.2.0 jeszcze raz ręcznie. Przy następnych wydaniach pobieranie i przekazanie pliku instalatorowi obsłuży KeyDock.
 
 1. Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje** albo poczekaj na monit. Automatyczne sprawdzanie działa po odblokowaniu, najwyżej raz na 15 minut. Możesz je wyłączyć przełącznikiem **Sprawdzaj po odblokowaniu**.
 2. Przeczytaj opis i wybierz **Pobierz i zainstaluj**, **Później** (24 godziny) lub **Pomiń wersję**.
@@ -37,6 +38,16 @@ Na ekranie sieci lub w **Ustawieniach** przewiń poniżej sekcji **Aktualizacje*
 - [Wszystkie repozytoria](https://github.com/krlmdfk?tab=repositories) — aktualna lista na GitHubie.
 
 Link otwiera się w zewnętrznej aplikacji. Po powrocie odblokuj sejf ponownie.
+
+## Start i audyt haseł
+
+Po odblokowaniu na dole ekranu znajdziesz pięć zakładek. W **Ustawieniach** możesz wybrać kolor aplikacji — Szmaragd, Ocean lub Fiolet.
+
+- Na ekranie **Start** dotknij liczby zapisanych sieci, aby otworzyć listę. Pod wykresem znajdziesz skróty QR dla maksymalnie trzech ulubionych sieci. Jeśli nie masz ulubionych, zobaczysz ostatnio dodane sieci.
+- Licznik **Uwagi** obejmuje sieci ze słabym hasłem, powtórzonym hasłem lub przekroczonym terminem przypomnienia. Każda sieć liczy się tylko raz. **Otwórz audyt** pokaże te sieci albo całą listę, jeśli nie ma ostrzeżeń.
+- W zakładce **Audyt** wybierz filtr pod wykresem. Sprawdzisz siłę i wiek hasła, powtórzenia i przypomnienia. Ocena jest orientacyjna i odbywa się na telefonie. Lista nie wyświetla haseł.
+- Dwa celowo połączone pasma routera z jednym hasłem nie powodują ostrzeżenia o powtórzeniu. Jeśli niezależny profil używa tego samego hasła, ostrzeżenie pojawi się przy wszystkich tych sieciach.
+- **Szczegóły** otwierają profil, a **Edytuj** pozwala zmienić wpis. Zmianę hasła na routerze wykonujesz osobno.
 
 ## Organizacja
 
