@@ -1,12 +1,12 @@
-# WiFi KeyDock 2.1.0
+# WiFi KeyDock 2.2.0
 
 A local Android password vault for up to 200 Wi-Fi networks. Use the app PIN or strong biometrics, scan or display Wi-Fi QR codes, and generate random passwords. Polish and English follow the phone language, and colors follow the system theme.
 
-[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.1.0)
+[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.2.0)
 
 [Polska instrukcja](docs/instrukcja.md) · [Changes](CHANGELOG.md) · [Releasing](docs/releasing.md)
 
-**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). Wersje 2.0.0–2.0.3 zaktualizujesz bez usuwania aplikacji.
+**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). W wersji 2.1.0 wybierz **Pobierz i zainstaluj**. Wersje 2.0.x zaktualizujesz ręcznie bez usuwania aplikacji.
 
 ## Installation on Android 8 or later
 
@@ -14,7 +14,13 @@ Open the signed APK on your phone. If the installer does not open, extract the i
 
 ## In-app updates
 
-Open the APK once to upgrade from 2.0.x to 2.1.0. For later versions, choose **Download and install** after reviewing the release notes. If prompted, allow installs from KeyDock 2 in Android settings, then return to the app. KeyDock locks the vault, shows download progress, checks the file size and SHA-256 from GitHub, and verifies the package ID, newer version and matching signer. Android asks you to confirm installation. There is no need to find an APK in Downloads.
+On 2.0.x open the APK manually. On 2.1.0 or later, choose **Download and install** after reviewing the release notes. If prompted, allow installs from KeyDock 2 in Android settings, then return to the app. KeyDock locks the vault, shows download progress, checks the file size and SHA-256 from GitHub, and verifies the package ID, newer version and matching signer. Android asks you to confirm installation. There is no need to find an APK in Downloads.
+
+## Home and password audit
+
+Home shows totals for networks, favorites, groups and profiles to review. Tap the network count to browse all entries. The QR shortcuts show up to three favorites or, if none are starred, the newest entries. Switch between Home, Networks, Generator, Audit and Settings using the bottom bar. Choose Emerald, Ocean or Violet in Settings.
+
+Audit checks each saved network locally. Filter by strength, password reuse, overdue reminders or shared credentials. Two linked bands of the same router can share a password without a reuse warning. An independent profile with that same password triggers a warning for all affected profiles. Each profile counts once under **To review**, even when several issues apply. Editing the vault does not reconfigure a router.
 
 ## GitHub projects
 
@@ -28,8 +34,6 @@ On the networks screen or in Settings, scroll below **Updates**. Open [WiFi KeyD
 ## Password feedback
 
 Backup and Wi-Fi passwords have a local strength estimate as you type. The meter uses length, character variety, repetition, sequences and a short list of common words. A weak rating alone does not block saving. Backup requirements and confirmation are checked separately.
-
-Install 2.1.0 over 2.0.0–2.0.3 without uninstalling.
 
 ## Moving from 1.2
 
@@ -52,4 +56,4 @@ Camera frames are processed locally using [ZXing Core 3.5.3](https://github.com/
 
 ## Build
 
-Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.1.0 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.
+Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.2.0 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.

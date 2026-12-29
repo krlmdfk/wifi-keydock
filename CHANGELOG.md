@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0 · 2026-12-29
+
+Home now shows network totals, password strength and QR shortcuts. The local audit distinguishes intentional sharing from password reuse across independent profiles and flags overdue reminders. Added five navigation tabs and three color palettes. Update directly from 2.1.0. [Release notes](releases/v2.2.0.md)
+
 ## 2.1.0 · 2026-12-29
 
 Download future updates inside KeyDock with progress, verify the release asset and hand the update to Android for confirmation. Install 2.1.0 manually over 2.0.x to enable the new flow. [Release notes](releases/v2.1.0.md)
