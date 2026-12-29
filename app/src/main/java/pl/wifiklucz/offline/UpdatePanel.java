@@ -49,7 +49,35 @@ final class UpdatePanel {
             if(enabled)start(true);
             else {request++;running=false;check.setEnabled(true);status.setText(screen.t("Automatyczne sprawdzanie wyłączone.","Automatic checks disabled."));}
         });
+        attachProjects(page);
         if(automatic.isChecked())start(false);
+    }
+    private void attachProjects(LinearLayout page){
+        LinearLayout box=screen.card(page,screen.WHITE,15);
+        screen.text(box,"GitHub",19,screen.INK,0,true);
+        screen.button(box,screen.t("WiFi KeyDock na GitHubie","WiFi KeyDock on GitHub"),
+            screen.PALE,screen.GREEN,10).setOnClickListener(v->openLink("https://github.com/"+ReleaseFeed.REPO));
+        String title=screen.t("Nasze pozostałe projekty","Our other projects");
+        screen.button(box,title,screen.PALE,screen.GREEN,8).setOnClickListener(v->{
+            if(!unlocked())return;
+            String owner="https://github.com/krlmdfk";
+            String sbc=owner+"/sbc5-control-center";
+            String[] labels={"SBC5 Control Center",
+                screen.t("SBC5 · Integracja Home Assistant","SBC5 · Home Assistant integration"),
+                screen.t("SBC5 RC · Wersje testowe","SBC5 RC · Test releases"),
+                screen.t("Wszystkie repozytoria","All repositories")};
+            String[] links={sbc,sbc+"-integration",sbc+"-rc",owner+"?tab=repositories"};
+            screen.secure(new AlertDialog.Builder(screen).setTitle(title)
+                .setItems(labels,(dialog,index)->openLink(links[index]))
+                .setNegativeButton(screen.t("Anuluj","Cancel"),null).create());
+        });
+    }
+    private void openLink(String url){
+        if(!unlocked())return;
+        try{screen.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}
+        catch(ActivityNotFoundException ex){
+            screen.toast(screen.t("Brak aplikacji do otwarcia GitHuba.","No app available to open GitHub."));
+        }
     }
     private void start(boolean manual){
         if(!unlocked()||running)return;
@@ -94,11 +122,7 @@ final class UpdatePanel {
             .setTitle((newer?screen.t("Dostępna aktualizacja ","Update available "):"WiFi KeyDock ")+release.version)
             .setMessage((newer?screen.t("Zainstalowana wersja ","Installed version ")+installed+"\n\n":"")+screen.t("Co nowego\n\n","What’s new\n\n")+release.notes+
                 "\n\nGitHub   ·   "+ReleaseFeed.REPO)
-            .setPositiveButton(newer&&release.download!=null?screen.t("Pobierz APK","Download APK"):"GitHub",(d,w)->{
-                if(!unlocked())return;
-                try{screen.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(link)));}
-                catch(ActivityNotFoundException ex){screen.toast(screen.t("Brak przeglądarki do otwarcia GitHuba.","No browser available."));}
-            });
+            .setPositiveButton(newer&&release.download!=null?screen.t("Pobierz APK","Download APK"):"GitHub",(d,w)->openLink(link));
         if(newer){
             b.setNegativeButton(screen.t("Później","Later"),(d,w)->remind(release.version))
              .setOnCancelListener(d->remind(release.version))
