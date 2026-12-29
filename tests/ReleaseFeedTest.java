@@ -17,7 +17,42 @@ public final class ReleaseFeedTest {
         try{ReleaseFeed.parse(r.toString());throw new AssertionError();}
         catch(Exception expected){checks++;}
     }
+    interface Attempt {void run()throws Exception;}
+    static void blocked(Attempt a)throws Exception{
+        try{a.run();throw new AssertionError();}
+        catch(IllegalArgumentException|SecurityException|IOException expected){checks++;}
+    }
+    static void transferTests()throws Exception{
+        String sha="sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        JSONObject root=release("v2.1.0");
+        JSONObject apk=root.getJSONArray("assets").getJSONObject(0);
+        check(!ReleaseFeed.parse(root.toString()).installable());
+        apk.put("digest",sha).put("size",3);
+        ReleaseFeed r=ReleaseFeed.parse(root.toString());
+        check(r.installable()&&r.size==3&&sha.equals(r.digest));
+        check(ReleaseFeed.forInstall(r.tag,r.size,r.digest).download.equals(r.download));
+        blocked(()->ReleaseFeed.forInstall("../../other",3,sha));
+        blocked(()->ReleaseFeed.forInstall("v1.2.3",0,sha));
+        blocked(()->ReleaseFeed.forInstall("v1.2.3",ApkDownload.MAX+1,sha));
+        blocked(()->ReleaseFeed.forInstall("v1.2.3",3,"sha256:abc"));
+        apk.put("digest","sha256:xyz");
+        check(!ReleaseFeed.parse(root.toString()).installable());
+        java.net.URL u=new java.net.URL(r.download);
+        String host="release-assets.githubusercontent.com";
+        check(ApkDownload.location(u,"https://"+host+"/a?b=test").getHost().equals(host));
+        for(String bad:new String[]{"http://"+host+"/a","https://"+host+".example.org/a","https://"+host+"@example.org",
+            "https://x@"+host,"https://"+host+":8080/a","https://example.org/a","file:///tmp/x","/different",null})
+            blocked(()->ApkDownload.location(u,bad));
+        byte[] bytes={97,98,99};ByteArrayOutputStream out=new ByteArrayOutputStream();
+        int[] last={0};
+        ApkDownload.copy(new ByteArrayInputStream(bytes),out,3,sha,n->last[0]=n);
+        check(last[0]==100&&java.util.Arrays.equals(out.toByteArray(),bytes));
+        for(int size:new int[]{2,4})blocked(()->ApkDownload.copy(new ByteArrayInputStream(bytes),out,size,sha,n->{}));
+        bytes[2]=0;
+        blocked(()->ApkDownload.copy(new ByteArrayInputStream(bytes),out,3,sha,n->{}));
+    }
     public static void main(String[] args)throws Exception {
+        transferTests();
         JSONObject r=release("v1.10.0");
         ReleaseFeed data=ReleaseFeed.parse(r.toString());
         long now=1700000000000L;
