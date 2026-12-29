@@ -4,7 +4,7 @@ A local Android password vault for up to 200 Wi-Fi networks. Use the app PIN or 
 
 [Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.2.0)
 
-[Polska instrukcja](docs/instrukcja.md) · [Changes](CHANGELOG.md) · [Releasing](docs/releasing.md)
+[Polska instrukcja](docs/instrukcja.md) · [Harmonogram rozwoju / Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Releasing](docs/releasing.md)
 
 **Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). W wersji 2.1.0 wybierz **Pobierz i zainstaluj**. Wersje 2.0.x zaktualizujesz ręcznie bez usuwania aplikacji.
 
