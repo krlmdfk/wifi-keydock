@@ -6,8 +6,8 @@ android {
         applicationId 'io.github.krlmdfk.keydock'
         minSdk 26
         targetSdk 34
-        versionCode 10
-        versionName '2.1.0'
+        versionCode 11
+        versionName '2.2.0'
     }
 }
 dependencies { implementation 'com.google.zxing:core:3.5.3' }
