@@ -1,14 +1,24 @@
-# WiFi KeyDock 2.0.3 • Android 8 lub nowszy
+# WiFi KeyDock 2.1.0 • Android 8 lub nowszy
 
 ## Instalacja i aktualizacja
 
-- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.0.3.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
+- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.1.0.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
 - **Wersja 1.2.0** — zachowaj starą aplikację i wykonaj kroki opisane poniżej.
-- **Wersja 2.0.0–2.0.2** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
+- **Wersja 2.0.0–2.0.3** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
 
-Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.0.3-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.0.3/WiFi-KeyDock-2.0.3-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
+Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.1.0-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.1.0/WiFi-KeyDock-2.1.0-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
 
-Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje**. Automatyczne sprawdzanie odbywa się po odblokowaniu, najwyżej raz na 15 minut. W oknie z opisem zmian wybierz **Pobierz APK**, **Później** (24 godziny) lub **Pomiń wersję**. Pobranie pliku nie instaluje go automatycznie. Przełącznik **Sprawdzaj po odblokowaniu** pozwala wyłączyć automatyczne sprawdzanie.
+## Aktualizacje w aplikacji
+
+Wersje 2.0.x otwierają pobieranie w przeglądarce. Otwórz APK 2.1.0 jeszcze raz ręcznie. Przy następnych wydaniach pobieranie i przekazanie pliku instalatorowi obsłuży KeyDock.
+
+1. Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje** albo poczekaj na monit. Automatyczne sprawdzanie działa po odblokowaniu, najwyżej raz na 15 minut. Możesz je wyłączyć przełącznikiem **Sprawdzaj po odblokowaniu**.
+2. Przeczytaj opis i wybierz **Pobierz i zainstaluj**, **Później** (24 godziny) lub **Pomiń wersję**.
+3. Jeżeli pojawi się przycisk **Otwórz ustawienia Androida**, zezwól na instalowanie z tego źródła dla **KeyDock 2** i wróć. Nazwa ustawienia zależy od telefonu. Możesz cofnąć zgodę po aktualizacji.
+4. Poczekaj na zakończenie pobierania i weryfikacji. KeyDock sprawdza rozmiar, sumę SHA-256, identyfikator aplikacji, wersję i podpis. Po przejściu do aktualizacji sejf jest zablokowany.
+5. Potwierdź aktualizację w instalatorze systemowym. Otwórz ponownie KeyDock 2. Pliku nie trzeba szukać w folderze Pobrane.
+
+Jeśli instalacja zostanie przerwana, użyj **Spróbuj ponownie**. Jeśli pakiet nie przeszedł weryfikacji, zachowaj bieżącą wersję i sprawdź później, czy dostępne jest poprawione wydanie. Nie odinstalowuj aplikacji.
 
 ## Przenoszenie z 1.2.0
 

@@ -6,7 +6,7 @@ Version 2 uses io.github.krlmdfk.keydock, a separate package from 1.2.0. Preserv
 2. Run the tests below, then build and sign the release with the original private key held outside this repository. A different signing certificate prevents in-place upgrades. Never commit signing material or credentials.
 3. Verify with `apksigner verify --verbose --print-certs WiFi-KeyDock-X.Y.Z.apk`. Compare the SHA-256 certificate fingerprint to `92f64b1dab0533c4f053ad9faed21ae87fa750e43a099862c6cccc9355301a59`. Check the package, version code and upgrade on an emulator before publishing.
 4. Create a GitHub release for tag vX.Y.Z in krlmdfk/wifi-keydock. Paste the release notes from the matching Markdown file into the release description. Attach the signed file named exactly WiFi-KeyDock-X.Y.Z.apk. Optionally add an installation ZIP and SHA256SUMS.txt. Mark the stable release as latest. Drafts and pre-releases are excluded from the update channel.
-5. Check the public releases/latest endpoint and verify the APK download and release description on the previous app version. A commit, a tag or a CHANGELOG.md edit alone does not publish an update.
+5. Check the public releases/latest endpoint and verify the APK download and release description on the previous app version. Ensure the uploaded APK is at most 64 MiB with a positive size and a sha256 digest in the release API. The package ID and current signer must match. Both versionName and versionCode must increase. Confirm the system installer opens on a test device. A commit, a tag or a CHANGELOG.md edit alone does not publish an update.
 
 ## Local logic tests
 
@@ -16,7 +16,7 @@ With JDK 17 and the Maven Central artifacts com.google.zxing:core:3.5.3 and org.
 mkdir -p out
 CP=core-3.5.3.jar:json-20240303.jar
 SRC=app/src/main/java/pl/wifiklucz/offline
-javac -encoding UTF-8 -cp "$CP" -d out "$SRC/Book.java" "$SRC/Vault.java" "$SRC/ReleaseFeed.java" "$SRC/PasswordStrength.java" tests/*.java
+javac -encoding UTF-8 -cp "$CP" -d out "$SRC/Book.java" "$SRC/Vault.java" "$SRC/ReleaseFeed.java" "$SRC/ApkDownload.java" "$SRC/PasswordStrength.java" tests/*.java
 java -cp "out:$CP" pl.wifiklucz.offline.ReleaseFeedTest
 java -cp "out:$CP" pl.wifiklucz.offline.VaultTest
 java -cp out:"$CP" pl.wifiklucz.offline.BookTest
