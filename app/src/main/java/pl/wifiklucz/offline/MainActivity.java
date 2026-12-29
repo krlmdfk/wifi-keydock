@@ -80,7 +80,11 @@ public final class MainActivity extends Activity {
         View focused=getCurrentFocus();
         if(focused!=null)getSystemService(InputMethodManager.class).hideSoftInputFromWindow(focused.getWindowToken(),0);
     }
-    void showPage(){
+    final Dashboard dashboard=new Dashboard(this);
+    int tab;
+    LinearLayout nav;
+    void showPage(){showPage(false);}
+    void showPage(boolean primary){
         stopCamera();updates.detach();
         keyboardOff();
         ScrollView scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setBackgroundColor(PAPER);
@@ -88,7 +92,17 @@ public final class MainActivity extends Activity {
         page=new LinearLayout(this);page.setOrientation(LinearLayout.VERTICAL);page.setFocusableInTouchMode(true);
         int x=Math.max(dp(15),(getResources().getDisplayMetrics().widthPixels-dp(520))/2);
         page.setPadding(x,dp(22),x,dp(34));scroll.addView(page,new ScrollView.LayoutParams(MATCH_PARENT,WRAP_CONTENT));
+        nav=null;
+        if(primary){
+            LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);
+            root.addView(scroll,new LinearLayout.LayoutParams(MATCH_PARENT,0,1));
+            nav=dashboard.navigation();root.addView(nav,new LinearLayout.LayoutParams(MATCH_PARENT,WRAP_CONTENT));
+            setContentView(root);page.requestFocus();
+            page.setAlpha(.65f);page.animate().alpha(1).setDuration(150).start();
+            return;
+        }
         setContentView(scroll);page.requestFocus();
+        if(vault!=null)return;
         LinearLayout top=row(page,0);
         TextView brand=text(top,"WiFi KeyDock",24,INK,0,true);
         ((LinearLayout.LayoutParams)brand.getLayoutParams()).weight=3;
@@ -104,6 +118,7 @@ public final class MainActivity extends Activity {
         super.onCreate(null);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(0xff103932);getWindow().setNavigationBarColor(0xff103932);
+        dashboard.palette(config().getInt("palette",0));
         store=new Store(this);updates=new UpdatePanel(this);
     }
     // A window can gain focus again when the system prompt closes. Consume
@@ -148,7 +163,10 @@ public final class MainActivity extends Activity {
     }
     @Override public void onUserInteraction(){super.onUserInteraction();arm();}
     void arm(){timer.removeCallbacks(timeout);if(vault!=null||changing)timer.postDelayed(timeout,config().getInt("seconds",120)*1000L);}
-    @Override public void onBackPressed(){if(vault!=null&&sub)home();else if(vault!=null||changing)lock();else super.onBackPressed();}
+    @Override public void onBackPressed(){if(vault!=null&&sub)dashboard.back();
+        else if(vault!=null&&tab!=0)home();
+        else if(vault!=null||changing)lock();
+        else super.onBackPressed();}
     void lock(){lock(false);}
     void lock(boolean prompt){
         clearScreen();stopScan();pinSession=false;
@@ -381,8 +399,8 @@ public final class MainActivity extends Activity {
     }
     void header(String title){
         sub=true;showPage();arm();
-        LinearLayout tools=row(page,14);
-        button(tools,t("‹  Moje sieci","‹  Networks"),PALE,GREEN,0).setOnClickListener(v->home());
+        LinearLayout tools=row(page,0);
+        button(tools,"‹  "+dashboard.label(tab==2?1:tab),PALE,GREEN,0).setOnClickListener(v->dashboard.back());
         button(tools,t("Zablokuj","Lock"),PALE,GREEN,0).setOnClickListener(v->lock());
         text(page,title,26,INK,20,true);
     }
@@ -399,19 +417,12 @@ public final class MainActivity extends Activity {
         if(vault==null)return;
         if(importUri!=null){Uri file=importUri;importUri=null;restore(file);return;}
         if(wantCamera){wantCamera=false;scanner();return;}
-        sub=false;showPage();arm();
-        LinearLayout line=row(page,17);
-        TextView title=text(line,t("Moje sieci","Networks")+"  ·  "+vault.data.nets.size(),23,INK,0,true);
-        ((LinearLayout.LayoutParams)title.getLayoutParams()).weight=2;
-        button(line,t("Zablokuj","Lock"),PALE,GREEN,0).setOnClickListener(v->lock());
-        LinearLayout actions=row(page,12);
-        button(actions,t("＋ Dodaj sieć","+ Add network"),GREEN,WHITE,0).setOnClickListener(v->edit(new Book.Net(),"",false));
-        button(actions,t("Skanuj QR","Scan QR"),PALE,GREEN,0).setOnClickListener(v->scanner());
-        LinearLayout menu=row(page,8);
-        button(menu,"Generator",PALE,GREEN,0).setOnClickListener(v->edit(new Book.Net(),Vault.generate(24,true,true),true));
-        button(menu,t("Ustawienia","Settings"),PALE,GREEN,0).setOnClickListener(v->settings());
-        if(!vault.data.nets.isEmpty()&&config().getBoolean("remind",false)&&System.currentTimeMillis()-config().getLong("backup",0)>=30L*86400000L)
-            button(page,t("Czas utworzyć kopię","Backup due"),WHITE,GREEN,12).setOnClickListener(v->backupForm(null));
+        dashboard.start();
+    }
+    void networks(){
+        if(vault==null)return;
+        dashboard.top(1,t("Moje sieci","Networks")+"  ·  "+vault.data.nets.size());
+        dashboard.actions();
         if(vault.data.nets.isEmpty()){
             LinearLayout empty=card(page,WHITE,19);
             text(empty,t("Zacznij od pierwszej sieci","Add your first network"),21,INK,0,true);
@@ -494,7 +505,7 @@ public final class MainActivity extends Activity {
         button(page,t("Edytuj sieć","Edit network"),GREEN,WHITE,14).setOnClickListener(v->edit(n.copy(),k.value,false));
         button(page,t("Usuń sieć","Delete network"),WHITE,RED,8).setOnClickListener(v->confirm(t("Usunąć profil?","Delete profile?"),
             n.title()+"\n"+t("Inne sieci pozostaną bez zmian.","Other networks will stay unchanged."),t("Usuń","Delete"),
-            ()->{if(save(book.remove(n.id)))home();}));
+            ()->{if(save(book.remove(n.id)))dashboard.back();}));
     }
     String linkedNames(Book.Net n){
         StringBuilder s=new StringBuilder();for(Book.Net a:vault.data.nets.values())if(a.key.equals(n.key)&&!a.id.equals(n.id))s.append("\n• ").append(a.title()).append("  ·  ").append(a.ssid);
@@ -543,7 +554,8 @@ public final class MainActivity extends Activity {
     }
     void edit(Book.Net n,String initial,boolean generated){
         Book b=vault.data;Book.Net old=b.nets.get(n.id);
-        header(old!=null?t("Edytuj sieć","Edit network"):generated?"Generator":t("Dodaj sieć","Add network"));
+        if(generated)dashboard.top(2,"Generator");
+        else header(old!=null?t("Edytuj sieć","Edit network"):t("Dodaj sieć","Add network"));
         LinearLayout box=card(page,WHITE,14);
         EditText ssid=input(box,t("Nazwa sieci (SSID)","Network name (SSID)"),n.ssid,128);
         Button mode=button(box,modes()[n.mode],PALE,GREEN,12);
@@ -642,14 +654,15 @@ public final class MainActivity extends Activity {
                 confirm(t("Zmienić hasło?","Change password?"),t("Zmiana dotyczy tylko tego profilu.","This only changes this profile."),t("Zapisz","Save"),one);
             }else one.run();
         });
-        button(page,t("Anuluj","Cancel"),PALE,GREEN,8).setOnClickListener(v->home());
+        button(page,t("Anuluj","Cancel"),PALE,GREEN,8).setOnClickListener(v->{if(generated)home();else dashboard.back();});
     }
     void storeProfile(Book.Net n,String password,String link,boolean all){
         if(vault==null)return;
         if(save(vault.data.put(n,password,link,all))){filterGroup="";details(vault.data.nets.get(n.id));}
     }
     void settings(){
-        header(t("Ustawienia","Settings"));
+        dashboard.top(4,t("Ustawienia","Settings"));
+        dashboard.appearance();
         LinearLayout access=card(page,WHITE,14);
         text(access,t("Dostęp do sejfu","Vault access"),19,INK,0,true);
         biometrics(access);
@@ -788,7 +801,7 @@ public final class MainActivity extends Activity {
     QrCamera camera;
     boolean wantCamera;
     void stopCamera(){if(camera!=null){camera.close();camera=null;}}
-    void clearScreen(){stopCamera();filterGroup="";sub=false;}
+    void clearScreen(){stopCamera();filterGroup="";sub=false;nav=null;tab=0;dashboard.reset();}
     void scanner(){
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{Manifest.permission.CAMERA},31);return;
