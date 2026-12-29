@@ -3,11 +3,11 @@ android {
     namespace 'pl.wifiklucz.offline'
     compileSdk 35
     defaultConfig {
-        applicationId 'pl.wifiklucz.offline'
+        applicationId 'io.github.krlmdfk.keydock'
         minSdk 26
         targetSdk 34
-        versionCode 4
-        versionName '1.2.0'
+        versionCode 7
+        versionName '2.0.2'
     }
 }
 dependencies { implementation 'com.google.zxing:core:3.5.3' }
