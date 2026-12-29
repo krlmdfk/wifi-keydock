@@ -48,7 +48,7 @@ final class Store {
     synchronized Vault enter(boolean first,boolean change,char[] pin,char[] next)throws Exception{
         if(first){
             if(exists())throw new IOException();
-            return save(Vault.create(device(true),pin,new Vault.Record(Vault.generate(24,true,false),"",false,true,false)));
+            return save(Vault.create(device(true),pin,new Book()));
         }
         if(delay()>0)throw new Vault.WrongPin();
         SecretKey d=device(false);

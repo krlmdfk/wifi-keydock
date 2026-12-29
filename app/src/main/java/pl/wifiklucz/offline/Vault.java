@@ -20,21 +20,10 @@ final class Vault {
         Record(String password,String ssid,boolean sae,boolean simple,boolean symbols) {
             this.password=password;this.ssid=ssid;this.sae=sae;this.simple=simple;this.symbols=symbols;
         }
-        byte[] encode() throws IOException {
-            ByteArrayOutputStream buf=new ByteArrayOutputStream();
-            DataOutputStream d=new DataOutputStream(buf);
-            d.writeUTF(password);d.writeUTF(ssid);d.writeBoolean(sae);d.writeBoolean(simple);d.writeBoolean(symbols);
-            return buf.toByteArray();
-        }
-        static Record read(byte[] raw) throws IOException {
-            DataInputStream d=new DataInputStream(new ByteArrayInputStream(raw));
-            Record r=new Record(d.readUTF(),d.readUTF(),d.readBoolean(),d.readBoolean(),d.readBoolean());
-            if(d.available()!=0 || r.password.length()<16 || r.password.length()>63 || !validName(r.ssid))throw new IOException();
-            return r;
-        }
+        boolean hidden;
         String payload(){
             if(ssid.isEmpty())throw new IllegalStateException();
-            return "WIFI:T:"+(sae?"SAE":"WPA")+";S:"+escape(ssid)+";P:"+escape(password)+";;";
+            return "WIFI:T:"+(sae?"SAE":"WPA")+";S:"+escape(ssid)+";P:"+escape(password)+(hidden?";H:true;;":";;");
         }
         BitMatrix qr() throws WriterException {
             Map<EncodeHintType,Object> options=new EnumMap<>(EncodeHintType.class);
@@ -87,30 +76,30 @@ final class Vault {
     final byte[] salt;
     private final SecretKey pinKey;
     private final SecretKey device;
-    final Record data;
-    private Vault(SecretKey device,byte[] salt,SecretKey pinKey,Record data){
+    final Book data;
+    private Vault(SecretKey device,byte[] salt,SecretKey pinKey,Book data){
         this.device=device;this.salt=salt;this.pinKey=pinKey;this.data=data;
     }
-    Vault update(Record record){return new Vault(device,salt,pinKey,record);}
-    private static SecretKey derive(char[] pin,byte[] salt)throws Exception{
+    Vault update(Book record){return new Vault(device,salt,pinKey,record);}
+    static SecretKey derive(char[] pin,byte[] salt)throws Exception{
         PBEKeySpec spec=new PBEKeySpec(pin,salt,ROUNDS,256);
         try{
             byte[] key=SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
             try{return new SecretKeySpec(key,"AES");}finally{Arrays.fill(key,(byte)0);}
         }finally{spec.clearPassword();}
     }
-    static Vault create(SecretKey device,char[] pin,Record r)throws Exception{
+    static Vault create(SecretKey device,char[] pin,Book r)throws Exception{
         byte[] salt=random(16);
         return new Vault(device,salt,derive(pin,salt),r);
     }
     byte[] seal()throws Exception{
         byte[] contents=data.encode();
-        try{return encrypt(device,join(new byte[]{1},salt,encrypt(pinKey,contents)));}
+        try{return encrypt(device,join(new byte[]{2},salt,encrypt(pinKey,contents)));}
         finally{Arrays.fill(contents,(byte)0);}
     }
     static Vault open(SecretKey device,char[] pin,byte[] file)throws Exception{
         byte[] inner=decrypt(device,file);
-        if(inner.length<45||inner[0]!=1)throw new IOException();
+        if(inner.length<45||inner[0]!=2)throw new IOException();
         byte[] salt=Arrays.copyOfRange(inner,1,17);
         SecretKey key=derive(pin,salt);
         return readInner(device,inner,salt,key);
@@ -122,14 +111,14 @@ final class Vault {
     }
     static Vault openWithKey(SecretKey device,byte[] raw,byte[] file)throws Exception{
         byte[] inner=decrypt(device,file);
-        if(raw.length!=32||inner.length<45||inner[0]!=1)throw new IOException();
+        if(raw.length!=32||inner.length<45||inner[0]!=2)throw new IOException();
         return readInner(device,inner,Arrays.copyOfRange(inner,1,17),new SecretKeySpec(raw,"AES"));
     }
     private static Vault readInner(SecretKey device,byte[] inner,byte[] salt,SecretKey key)throws Exception{
         byte[] contents;
         try{contents=decrypt(key,Arrays.copyOfRange(inner,17,inner.length));}
         catch(BadPaddingException e){throw new WrongPin();}
-        try{return new Vault(device,salt,key,Record.read(contents));}
+        try{return new Vault(device,salt,key,Book.read(contents));}
         finally{Arrays.fill(contents,(byte)0);}
     }
 }

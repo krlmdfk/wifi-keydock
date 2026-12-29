@@ -79,24 +79,24 @@ final class BiometricAccess {
     interface Answer { void done(Cipher cipher,String error); }
     // Isolate references to API 28+ from the Android 8 PIN flow.
     static final class Prompt {
-        static void show(Activity a,boolean setup,Cipher cipher,CancellationSignal signal,Answer answer){
+        static void show(MainActivity a,boolean setup,Cipher cipher,CancellationSignal signal,Answer answer){
             BiometricPrompt.Builder b=new BiometricPrompt.Builder(a)
-                .setTitle(setup?"Włącz biometrię":"Odblokuj WiFi KeyDock")
-                .setSubtitle("Potwierdź swoją tożsamość w telefonie")
-                .setNegativeButton(setup?"Anuluj":"Użyj PIN-u",a.getMainExecutor(),
+                .setTitle(setup?a.t("Włącz biometrię","Enable biometrics"):a.t("Odblokuj WiFi KeyDock","Unlock WiFi KeyDock"))
+                .setSubtitle(a.t("Potwierdź swoją tożsamość w telefonie","Confirm your identity on this device"))
+                .setNegativeButton(setup?a.t("Anuluj","Cancel"):a.t("Użyj PIN-u","Use PIN"),a.getMainExecutor(),
                     (d,i)->answer.done(null,null));
             if(Build.VERSION.SDK_INT>=30)b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG);
             b.build().authenticate(new BiometricPrompt.CryptoObject(cipher),signal,a.getMainExecutor(),
                 new BiometricPrompt.AuthenticationCallback(){
                     @Override public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result){
                         BiometricPrompt.CryptoObject o=result.getCryptoObject();
-                        if(o==null||o.getCipher()!=cipher){answer.done(null,"Brak potwierdzenia. Użyj PIN-u.");return;}
+                        if(o==null||o.getCipher()!=cipher){answer.done(null,a.t("Brak potwierdzenia. Użyj PIN-u.","Verification failed. Use your PIN."));return;}
                         answer.done(o.getCipher(),null);
                     }
                     @Override public void onAuthenticationError(int code,CharSequence error){
                         if(code==BiometricPrompt.BIOMETRIC_ERROR_CANCELED||code==BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED)
                             answer.done(null,null);
-                        else answer.done(null,"Biometria niedostępna. Sprawdź odciski palców w ustawieniach telefonu lub użyj PIN-u.");
+                        else answer.done(null,a.t("Biometria niedostępna. Sprawdź odciski palców w ustawieniach telefonu lub użyj PIN-u.","Biometrics unavailable. Check your enrolled fingerprints or use the app PIN."));
                     }
                 });
         }
