@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.2 · 2026-12-29
+
+First public KeyDock 2 release. Includes the multi-network vault, guest mode, encrypted backups and all changes from the 2.0.0 and 2.0.1 test builds. **Keep 1.2.0 installed until you have transferred your network manually.** [Polska instrukcja migracji](docs/instrukcja.md#przenoszenie-z-120)
+
+
+Show missing requirements while typing a backup password. Add a local three-level strength meter to backups, the Wi-Fi editor and the generator. [Release notes](releases/v2.0.2.md)
+
+## 2.0.1 (test)
+
+Check both password fields as you type. New backups require at least 8 characters, an uppercase letter and a special character. Existing backups remain readable. [Release notes](releases/v2.0.1.md)
+
+## 2.0.0 (test)
+
+Separate package for multiple networks, local QR scanning, shared passwords, guest mode and portable encrypted backups. [Migration and release notes](releases/v2.0.0.md)
+
 ## 1.2.0
 
 Renamed Klucz Wi-Fi to WiFi KeyDock. Added GitHub release checks after unlock, manual checks, release notes, download links, reminders and per-version dismissal. [Full notes](releases/v1.2.0.md)
