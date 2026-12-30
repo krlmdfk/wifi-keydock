@@ -1,8 +1,8 @@
 # WiFi KeyDock — harmonogram rozwoju
 
-Stan na 29 grudnia 2026 r. · [English summary](#english-summary) · [Instrukcja](docs/instrukcja.md) · [Historia zmian](CHANGELOG.md)
+Stan na 30 grudnia 2026 r. · [English summary](#english-summary) · [Instrukcja](docs/instrukcja.md) · [Historia zmian](CHANGELOG.md)
 
-**Wydano [2.2.0](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.2.0)** z ekranem Start, pięcioma zakładkami, audytem haseł i wyborem kolorów. Najbliższy cel to rozpoznanie aktywnej sieci i dodanie profilu z kodu QR zapisanego w telefonie.
+**Wersja [2.3.0](releases/v2.3.0.md)** wprowadza diagnostykę Wi-Fi, opcjonalne rozpoznawanie SSID i import kodów QR z obrazów. [2.2.0](releases/v2.2.0.md) wprowadziła ekran Start, audyt haseł i wybór kolorów. Kolejnym celem jest tryb gościa.
 
 ## Plan wydań
 
@@ -10,18 +10,16 @@ Terminy są orientacyjne. Wersja stabilna trafi do aktualizatora po testach. Fun
 
 | Wersja | Proponowany termin | Zakres | Co sprawdzimy przed wydaniem |
 | --- | --- | --- | --- |
-| 2.3.0 | Styczeń 2027 | Rozpoznawanie sieci, diagnostyka Wi-Fi, import QR ze zdjęcia, automatyczna kontrola APK | Odmowa uprawnień, kilka profili o tej samej nazwie i aktualizacja z 2.2.0 |
 | 2.4.0 | Luty 2027 | Tryb gościa, skrót w widżecie, QR jako obraz, karta Wi-Fi w PDF | Blokada sejfu, zamknięcie kodu po czasie i przywrócenie jasności ekranu |
 | 2.5.0 | Marzec 2027 | Automatyczne szyfrowane kopie i kosz usuniętych sieci | Odtworzenie danych na drugim urządzeniu, przerwany zapis i odzyskanie połączonego profilu |
 | 3.0.0 | II kwartał 2027 | Opcjonalna integracja z MikroTikiem | Zgodność konfiguracji routera, utrata połączenia i faktyczne wygaśnięcie dostępu gościa |
 | 3.1.0 | III kwartał 2027 | Opcjonalna integracja z Home Assistant | Uprawnienia do panelu, działanie po restarcie i powiadomienia bez haseł |
 
-## Najbliższe wydanie 2.3.0
+## Co sprawdziliśmy w 2.3.0
 
-1. **Rozpoznawanie sieci.** Wyróżnimy aktywną sieć na liście. Gdy kilka profili ma identyczny SSID, użytkownik wybierze właściwy wpis. Odmowa dostępu do danych Wi-Fi pozostawi dostęp do sejfu.
-2. **Diagnostyka.** Pokażemy dostępne informacje o paśmie (2,4, 5 lub 6 GHz), sile sygnału, adresie IP, bramie i DNS. Przycisk „Połącz z siecią” ma uruchamiać połączenie z udziałem systemu Android.
-3. **Import QR z galerii.** Po wybraniu obrazu aplikacja odczyta kod lokalnie i pokaże profil do zatwierdzenia. Przetestujemy błędne kody, znaki specjalne, WPA2, WPA3 i konflikt z istniejącym wpisem.
-4. **Przygotowanie kopii.** Sprawdzimy, jak zapisywać zaszyfrowane kopie według harmonogramu bez przechowywania jawnego hasła. Do czasu wdrożenia automatyzacji pozostaje [ręczny eksport .keydock](docs/instrukcja.md#ochrona-i-kopie).
+- [Instrukcja diagnostyki i importu QR](docs/instrukcja.md#diagnostyka-wi-fi) opisuje rozpoznawanie nazw, wybór profilu i przekazanie danych do Androida.
+- [Kontrola APK](docs/releasing.md#automated-apk-checks) porównuje podpisany pakiet z poprzednim wydaniem. Testy rozróżniają wielkość liter, spacje i kilka profili o tej samej nazwie.
+- **Próba dla 2.5.0.** Test na danych przykładowych potwierdził, że można zaszyfrować kopię przy otwartym sejfie, później zapisać same zaszyfrowane dane, a następnie odtworzyć profile z hasłem kopii. Kolejny krok to obsługa zmian między kopiami, zablokowanego sejfu i przerwanego zapisu. W 2.3.0 kopie nadal tworzy się [ręcznie](docs/instrukcja.md#ochrona-i-kopie).
 
 ## Udostępnianie i odzyskiwanie danych
 
@@ -47,11 +45,10 @@ Lokalny sejf, generator i audyt mają działać niezależnie od obu integracji.
 
 ## English summary
 
-[2.2.0](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.2.0) shipped with Home, tab navigation, password audits and color themes. The following targets are tentative.
+[2.3.0](releases/v2.3.0.md) adds Wi-Fi diagnostics, optional SSID matching and QR image import. Backup scheduling is still planned for 2.5.0. The following targets are tentative.
 
 | Target | Planned work |
 | --- | --- |
-| 2.3.0 · January 2027 | Connected network, Wi-Fi diagnostics, QR import from images, automated APK checks and backup feasibility tests |
 | 2.4.0 · February 2027 | Guest QR timer, widget shortcut, image and PDF export, optional NFC experiment |
 | 2.5.0 · March 2027 | Scheduled encrypted backups and recovery of deleted profiles |
 | 3.0.0 · Q2 2027 | Optional MikroTik integration and router-enforced guest access expiry where supported |

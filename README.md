@@ -1,12 +1,12 @@
-# WiFi KeyDock 2.2.0
+# WiFi KeyDock 2.3.0
 
 A local Android password vault for up to 200 Wi-Fi networks. Use the app PIN or strong biometrics, scan or display Wi-Fi QR codes, and generate random passwords. Polish and English follow the phone language, and colors follow the system theme.
 
-[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.2.0)
+[Download APK](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.3.0/WiFi-KeyDock-2.3.0.apk) · [Installation ZIP](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.3.0/WiFi-KeyDock-2.3.0-instalacja.zip) · [Release and checksums](https://github.com/krlmdfk/wifi-keydock/releases/tag/v2.3.0)
 
 [Polska instrukcja](docs/instrukcja.md) · [Harmonogram rozwoju / Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md) · [Releasing](docs/releasing.md)
 
-**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). W wersji 2.1.0 wybierz **Pobierz i zainstaluj**. Wersje 2.0.x zaktualizujesz ręcznie bez usuwania aplikacji.
+**Wersja 1.2.0 pozostaje na telefonie.** Po instalacji otwórz **KeyDock 2** i [przenieś sieć ręcznie](docs/instrukcja.md#przenoszenie-z-120). W wersjach 2.1.0 i 2.2.0 wybierz **Pobierz i zainstaluj**. Wersje 2.0.x zaktualizujesz ręcznie bez usuwania aplikacji.
 
 ## Installation on Android 8 or later
 
@@ -15,6 +15,14 @@ Open the signed APK on your phone. If the installer does not open, extract the i
 ## In-app updates
 
 On 2.0.x open the APK manually. On 2.1.0 or later, choose **Download and install** after reviewing the release notes. If prompted, allow installs from KeyDock 2 in Android settings, then return to the app. KeyDock locks the vault, shows download progress, checks the file size and SHA-256 from GitHub, and verifies the package ID, newer version and matching signer. Android asks you to confirm installation. There is no need to find an APK in Downloads.
+
+## Wi-Fi diagnostics and QR images
+
+Tap **Wi-Fi diagnostics** (or the network name) on Home or Networks to inspect the available band, signal, IP, gateway and DNS. Use **Refresh** for a new snapshot. **Identify network** requests optional precise location access to read the SSID while the vault is open. If Android hides it, you can still use the vault. No location tracking, background scanning or upload of network data. An SSID match alone cannot verify the identity of an access point. Choose the correct saved entry when names repeat.
+
+Choose **Scan QR → Choose image** to read an image up to 16 MiB locally. Unlock again after returning from the system picker. Check the SSID, security and password before saving a separate profile. No general photo library permission is required.
+
+On Android 11 or later, **Connect to network** asks before handing the selected credentials to Android to save or update a Wi-Fi profile. Android controls the connection. For mixed WPA2/WPA3 profiles the request uses WPA2. For SAE-only profiles choose WPA3. On older or unsupported devices use system Wi-Fi settings.
 
 ## Home and password audit
 
@@ -56,4 +64,4 @@ Camera frames are processed locally using [ZXing Core 3.5.3](https://github.com/
 
 ## Build
 
-Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.2.0 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.
+Open in Android Studio with JDK 17 and Android SDK 35. Run `sh gradlew :app:assembleDebug` on Linux or macOS, or `gradlew.bat :app:assembleDebug` on Windows. Debug builds have a different signing identity. Use an emulator for testing. The signed 2.3.0 APK was compiled with javac, AAPT2, D8, zipalign and apksigner. No publisher credentials are stored in the repository.

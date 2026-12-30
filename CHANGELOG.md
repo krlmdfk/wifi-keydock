@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.0 · 2026-12-30
+
+Added Wi-Fi diagnostics, optional SSID matching, local QR import from images and a system Wi-Fi setup shortcut. Added APK validation and SSID tests. The vault format is unchanged. [Release notes](releases/v2.3.0.md)
+
 ## 2.2.0 · 2026-12-29
 
 Home now shows network totals, password strength and QR shortcuts. The local audit distinguishes intentional sharing from password reuse across independent profiles and flags overdue reminders. Added five navigation tabs and three color palettes. Update directly from 2.1.0. [Release notes](releases/v2.2.0.md)
