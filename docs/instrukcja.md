@@ -1,17 +1,17 @@
-# WiFi KeyDock 2.2.0 • Android 8 lub nowszy
+# WiFi KeyDock 2.3.0 • Android 8 lub nowszy
 
 ## Instalacja i aktualizacja
 
-- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.2.0.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
+- **Pierwsza instalacja** — pobierz [WiFi-KeyDock-2.3.0.apk](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.3.0/WiFi-KeyDock-2.3.0.apk), otwórz plik i potwierdź instalację. Uruchom **KeyDock 2** i utwórz PIN od 6 do 12 cyfr.
 - **Wersja 1.2.0** — zachowaj starą aplikację i wykonaj kroki opisane poniżej.
-- **Wersja 2.1.0** — wybierz **Pobierz i zainstaluj** w aplikacji i potwierdź instalację w Androidzie.
+- **Wersje 2.1.0 i 2.2.0** — wybierz **Pobierz i zainstaluj** w aplikacji i potwierdź instalację w Androidzie.
 - **Wersja 2.0.0–2.0.3** — zainstaluj APK bez odinstalowywania aplikacji. Odinstalowanie lub wyczyszczenie danych usuwa lokalny sejf.
 
-Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.2.0-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.2.0/WiFi-KeyDock-2.2.0-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
+Jeśli instalator nie uruchamia się po pobraniu, pobierz [WiFi-KeyDock-2.3.0-instalacja.zip](https://github.com/krlmdfk/wifi-keydock/releases/download/v2.3.0/WiFi-KeyDock-2.3.0-instalacja.zip). Rozpakuj archiwum w menedżerze plików i otwórz plik APK. Archiwum z końcówką `-projekt.zip` zawiera kod źródłowy.
 
 ## Aktualizacje w aplikacji
 
-Wersje 2.0.x otwierają pobieranie w przeglądarce. Otwórz APK 2.2.0 jeszcze raz ręcznie. Przy następnych wydaniach pobieranie i przekazanie pliku instalatorowi obsłuży KeyDock.
+Wersje 2.0.x otwierają pobieranie w przeglądarce. Otwórz APK 2.3.0 jeszcze raz ręcznie. Przy następnych wydaniach pobieranie i przekazanie pliku instalatorowi obsłuży KeyDock.
 
 1. Po odblokowaniu wybierz **Aktualizacje → Sprawdź aktualizacje** albo poczekaj na monit. Automatyczne sprawdzanie działa po odblokowaniu, najwyżej raz na 15 minut. Możesz je wyłączyć przełącznikiem **Sprawdzaj po odblokowaniu**.
 2. Przeczytaj opis i wybierz **Pobierz i zainstaluj**, **Później** (24 godziny) lub **Pomiń wersję**.
@@ -48,6 +48,19 @@ Po odblokowaniu na dole ekranu znajdziesz pięć zakładek. W **Ustawieniach** m
 - W zakładce **Audyt** wybierz filtr pod wykresem. Sprawdzisz siłę i wiek hasła, powtórzenia i przypomnienia. Ocena jest orientacyjna i odbywa się na telefonie. Lista nie wyświetla haseł.
 - Dwa celowo połączone pasma routera z jednym hasłem nie powodują ostrzeżenia o powtórzeniu. Jeśli niezależny profil używa tego samego hasła, ostrzeżenie pojawi się przy wszystkich tych sieciach.
 - **Szczegóły** otwierają profil, a **Edytuj** pozwala zmienić wpis. Zmianę hasła na routerze wykonujesz osobno.
+
+## Diagnostyka Wi-Fi
+
+1. Na ekranie **Start** lub **Sieci** dotknij **Diagnostyka Wi-Fi** albo nazwy aktywnej sieci. Sprawdź pasmo 2,4, 5 lub 6 GHz, częstotliwość w MHz, siłę sygnału w dBm, IP, bramę i DNS. Kreska oznacza brak danych. Po zmianie połączenia wybierz **Odśwież**.
+2. Jeśli chcesz widzieć nazwę sieci, wybierz **Rozpoznaj sieć**. Android może wymagać zgody na dokładną lokalizację podczas używania aplikacji oraz włączenia lokalizacji w telefonie. Odmowa pozostawia dostęp do sejfu. KeyDock nie pobiera współrzędnych GPS ani nie śledzi użytkownika w tle.
+3. Jeżeli nazwa pasuje do kilku profili, wybierz odpowiedni wpis w diagnostyce. Przy jednym dopasowaniu aplikacja oznaczy profil na liście **Sieci**. Sama zgodność nazw nie potwierdza tożsamości routera.
+4. W szczegółach profilu wybierz **Połącz z siecią**. Od Androida 11 po potwierdzeniu KeyDock przekazuje nazwę i hasło do systemowego okna zapisu lub aktualizacji sieci. Android decyduje o połączeniu. Tryb mieszany używa WPA2, a tryb WPA3 używa SAE. Na starszym Androidzie lub bez obsługi zapisu otwórz ustawienia Wi-Fi.
+
+## Import QR z obrazu
+
+Wybierz **Skanuj QR → Wybierz obraz**. Wskaż zdjęcie lub zrzut ekranu do 16 MB z jednym czytelnym kodem Wi-Fi WPA lub SAE. Po powrocie odblokuj sejf. KeyDock przetwarza obraz lokalnie i nie wymaga pełnego dostępu do galerii.
+
+Sprawdź odczytaną nazwę, hasło i tryb zabezpieczeń. Jeżeli nazwa już występuje, dodaj etykietę. **Zapisz sieć** tworzy oddzielny profil. **Anuluj** pozostawia listę bez zmian. Obraz z kodem zawiera dane dostępu, więc chroń go tak jak hasło.
 
 ## Organizacja
 
