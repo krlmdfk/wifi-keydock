@@ -46,7 +46,7 @@ final class QrCamera implements SurfaceHolder.Callback {
                         StringBuilder secret=new StringBuilder();Book.Net net=Book.parseQR(payload,secret);
                         owner.runOnUiThread(()->{
                             if(!closed&&owner.camera==this&&owner.active&&owner.vault!=null)
-                                owner.edit(net,secret.toString(),false);
+                                owner.reviewQR(net,secret.toString());
                         });
                     }catch(java.io.IOException e){
                         owner.runOnUiThread(()->{if(!closed)message.setText(owner.t("Wymagany kod Wi-Fi WPA lub SAE.","Use a WPA or SAE Wi-Fi code."));});

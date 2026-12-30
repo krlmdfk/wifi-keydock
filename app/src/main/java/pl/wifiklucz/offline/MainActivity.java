@@ -80,6 +80,8 @@ public final class MainActivity extends Activity {
         View focused=getCurrentFocus();
         if(focused!=null)getSystemService(InputMethodManager.class).hideSoftInputFromWindow(focused.getWindowToken(),0);
     }
+    final WifiPanel wifi=new WifiPanel(this);
+    Uri qrImage;
     final Dashboard dashboard=new Dashboard(this);
     int tab;
     LinearLayout nav;
@@ -415,6 +417,8 @@ public final class MainActivity extends Activity {
     int sort;
     void home(){
         if(vault==null)return;
+        if(qrImage!=null){Uri file=qrImage;qrImage=null;ImageQR.open(this,file);return;}
+        if(wifi.resume())return;
         if(importUri!=null){Uri file=importUri;importUri=null;restore(file);return;}
         if(wantCamera){wantCamera=false;scanner();return;}
         dashboard.start();
@@ -423,6 +427,7 @@ public final class MainActivity extends Activity {
         if(vault==null)return;
         dashboard.top(1,t("Moje sieci","Networks")+"  ·  "+vault.data.nets.size());
         dashboard.actions();
+        wifi.shortcut();
         if(vault.data.nets.isEmpty()){
             LinearLayout empty=card(page,WHITE,19);
             text(empty,t("Zacznij od pierwszej sieci","Add your first network"),21,INK,0,true);
@@ -473,6 +478,7 @@ public final class MainActivity extends Activity {
                 if(save(b.put(x,b.secret(n).value,n.key,false)))renderList(list,query);
             });
             text(item,(n.name.isEmpty()?"":n.ssid+"  ·  ")+modes()[n.mode]+(n.group.isEmpty()?"":"  ·  "+n.group),14,GRAY,3,false);
+            if(wifi.selected(n))text(item,t("●  Zgodna nazwa aktywnej sieci","●  Active SSID match"),14,GREEN,7,true);
             int linked=b.uses(n.key);
             if(linked>1)text(item,t("Wspólne hasło · ","Shared password · ")+linked,13,GREEN,6,true);
             if(b.duplicate(n))text(item,t("Powtórzone hasło w innym profilu","Password reused in another profile"),13,RED,6,true);
@@ -494,6 +500,8 @@ public final class MainActivity extends Activity {
         LinearLayout r=row(b,9);
         visible(secret,button(r,t("Pokaż","Show"),PALE,GREEN,0));
         button(r,t("Kopiuj","Copy"),PALE,GREEN,0).setOnClickListener(v->copy(k.value));
+        button(b,Build.VERSION.SDK_INT>=30?t("Połącz z siecią","Connect to network"):t("Otwórz ustawienia Wi-Fi","Open Wi-Fi settings"),PALE,GREEN,10)
+            .setOnClickListener(v->wifi.connect(n));
         button(b,t("Pokaż kod QR","Show QR code"),GREEN,WHITE,14).setOnClickListener(v->showQR(book.qrRecord(n),false));
         button(b,t("QR dla gościa i zablokuj","Guest QR and lock"),PALE,GREEN,8).setOnClickListener(v->showQR(book.qrRecord(n),true));
         text(b,t("Utworzono  ","Created  ")+date(n.created)+"\n"+t("Zmiana hasła  ","Password set  ")+date(k.changed),14,GRAY,16,false);
@@ -782,8 +790,17 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==24){
+            if(result==RESULT_OK&&data!=null){
+                ArrayList<Integer> codes=data.getIntegerArrayListExtra(Settings.EXTRA_WIFI_NETWORK_RESULT_LIST);
+                if(codes!=null&&codes.contains(Settings.ADD_WIFI_RESULT_ADD_OR_UPDATE_FAILED))
+                    toast(t("Nie zapisano profilu. Sprawdź ustawienia Wi-Fi.","Profile not saved. Check Wi-Fi settings."));
+            }
+            return;
+        }
         Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
         if(uri==null||!"content".equals(uri.getScheme())){pendingExport=null;return;}
+        if(request==23){qrImage=uri;return;}
         if(request==21)importUri=uri;
         if(request==22){
             byte[] raw=pendingExport;pendingExport=null;
@@ -801,7 +818,17 @@ public final class MainActivity extends Activity {
     QrCamera camera;
     boolean wantCamera;
     void stopCamera(){if(camera!=null){camera.close();camera=null;}}
-    void clearScreen(){stopCamera();filterGroup="";sub=false;nav=null;tab=0;dashboard.reset();}
+    void clearScreen(){stopCamera();wifi.clear();filterGroup="";sub=false;nav=null;tab=0;dashboard.reset();}
+    void reviewQR(Book.Net n,String pass){
+        if(vault==null)return;
+        stopCamera();
+        boolean conflict=!WifiFacts.matches(vault.data,n.ssid).isEmpty();
+        edit(n,pass,false);
+        TextView info=text(page,conflict?t("Ten SSID jest już w sejfie. Zapis doda osobny profil. Sprawdź zabezpieczenia i dodaj etykietę.",
+            "SSID already saved. Saving adds a separate profile. Check security and add a label."):
+            t("Dane z QR. Sprawdź nazwę i zabezpieczenia przed zapisaniem.","From QR. Check the network name and security before saving."),14,conflict?RED:GREEN,9,true);
+        page.removeView(info);page.addView(info,2);
+    }
     void scanner(){
         if(checkSelfPermission(Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED){
             requestPermissions(new String[]{Manifest.permission.CAMERA},31);return;
@@ -817,6 +844,7 @@ public final class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int req,String[] permissions,int[] results){
         super.onRequestPermissionsResult(req,permissions,results);
+        if(req==32){wifi.permissionResult();return;}
         if(req==31&&results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED){
             if(active&&vault!=null)scanner();else wantCamera=true;
         }else if(req==31)toast(t("Aparat jest potrzebny tylko do skanowania.","The camera is only used for scanning."));

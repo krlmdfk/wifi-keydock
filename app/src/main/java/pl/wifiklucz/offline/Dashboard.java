@@ -95,7 +95,9 @@ final class Dashboard {
         LinearLayout actions=a.row(a.page,12);
         a.button(actions,t("＋ Dodaj sieć","+ Add network"),a.GREEN,a.WHITE,0)
             .setOnClickListener(v->a.edit(new Book.Net(),"",false));
-        a.button(actions,t("Skanuj QR","Scan QR"),a.PALE,a.GREEN,0).setOnClickListener(v->a.scanner());
+        a.button(actions,t("Skanuj QR","Scan QR"),a.PALE,a.GREEN,0).setOnClickListener(v->a.pick(t("Kod QR Wi-Fi","Wi-Fi QR code"),
+                new String[]{t("Skanuj aparatem","Scan with camera"),t("Wybierz obraz","Choose image")},-1,
+                i->{if(i==0)a.scanner();else ImageQR.choose(a);}));
     }
     private void weight(View v,float w){((LinearLayout.LayoutParams)v.getLayoutParams()).weight=w;}
     private LinearLayout column(LinearLayout row){
@@ -125,6 +127,7 @@ final class Dashboard {
         metric(stats,data.count(REVIEW),t("Uwagi","To review"));
         hero.setOnClickListener(v->a.networks());
         actions();
+        a.wifi.shortcut();
         if(data.count(ALL)==0){
             LinearLayout empty=a.card(a.page,a.WHITE,16);
             a.text(empty,t("Dodaj pierwszą sieć","Add your first network"),20,a.INK,0,true);
